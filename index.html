@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Petualangan Garuda Muda — Game Edukasi PKn Anak SD</title>
+  <meta name="description" content="Game edukasi interaktif Pendidikan Pancasila dan Kewarganegaraan (PKn) untuk anak SD kelas 1-6. Belajar 5 Sila Pancasila, Hak & Kewajiban, Norma, dan Keberagaman Nusantara.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🦅</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <canvas id="confetti-canvas"></canvas>
+
+  <div class="app-shell">
+    <!-- TOP HUD -->
+    <header class="top-hud">
+      <div class="brand-wrap">
+        <div class="brand-logo" aria-hidden="true">
+          <svg viewBox="0 0 64 64" width="34" height="34">
+            <circle cx="32" cy="32" r="24" fill="#fbbf24" stroke="#fef3c7" stroke-width="3"/>
+            <polygon points="32,14 37,25 49,26.5 40,35 42.5,47 32,41 21.5,47 24,35 15,26.5 27,25" fill="#b91c1c"/>
+          </svg>
+        </div>
+        <div class="brand-meta">
+          <div class="brand-badges">
+            <span class="badge-pill badge-red">PKn SD Kelas 1–6</span>
+            <span id="hud-player-badge" class="badge-pill badge-gold">Garuda Muda</span>
+          </div>
+          <h1 class="brand-title">Petualangan Garuda Muda</h1>
+        </div>
+      </div>
+
+      <div class="hud-controls">
+        <div class="stat-chip" title="Total Poin Garuda">
+          <span>🪙</span>
+          <span id="hud-score">0</span>
+        </div>
+        <div class="stat-chip stars" title="Bintang Pulau Terkumpul">
+          <span>⭐</span>
+          <span id="hud-stars">0/15</span>
+        </div>
+        <button id="btn-nav-hub" class="icon-btn" type="button" title="Peta 5 Pulau">
+          🗺️ <span class="btn-label-desktop">Peta</span>
+        </button>
+        <button id="btn-nav-ency" class="icon-btn" type="button" title="Ruang Baca Garuda">
+          📚 <span class="btn-label-desktop">Materi</span>
+        </button>
+        <button id="btn-audio-toggle" class="icon-btn" type="button" title="Suara Aktif/Mati" aria-label="Suara">
+          🔊
+        </button>
+        <button id="btn-fullscreen" class="icon-btn" type="button" title="Layar Penuh" aria-label="Layar Penuh">
+          ⛶
+        </button>
+      </div>
+    </header>
+
+    <!-- MAIN STAGE -->
+    <main class="main-stage">
+
+      <!-- 1. SCREEN: BERANDA -->
+      <section id="screen-start" class="panel-card">
+        <div class="hero-grid">
+          <div class="hero-showcase">
+            <div style="display:flex; align-items:center; gap:12px;">
+              <span class="badge-pill badge-blue">Kurikulum Merdeka &amp; Pancasila</span>
+              <span class="badge-pill badge-green">Gratis &amp; Tanpa Iklan</span>
+            </div>
+
+            <h2 class="hero-title">
+              Ayo Jelajahi Nusantara bersama <span class="accent">Garuda Muda!</span>
+            </h2>
+
+            <p class="hero-desc">
+              Belajar PKn SD jadi seru seperti bermain petualangan! Kumpulkan bintang di 5 Pulau Nusantara, pasangkan 5 perisai Pancasila, pilah Hak &amp; Kewajiban anak SD, dan uji ketangkasanmu di Cerdas Cermat Garuda.
+            </p>
+
+            <div class="shield-strip" id="hero-shields" aria-label="Lima Lambang Pancasila"></div>
+          </div>
+
+          <div class="profile-box">
+            <div class="form-field">
+              <label for="input-name">Nama Siswa / Regu</label>
+              <input id="input-name" class="form-input" type="text" maxlength="40" placeholder="Contoh: Raka Pratama" value="Sahabat Garuda">
+            </div>
+
+            <div class="form-row-2">
+              <div class="form-field">
+                <label for="input-grade">Kelas</label>
+                <select id="input-grade" class="form-select">
+                  <option value="Kelas 1 SD">Kelas 1 SD</option>
+                  <option value="Kelas 2 SD">Kelas 2 SD</option>
+                  <option value="Kelas 3 SD">Kelas 3 SD</option>
+                  <option value="Kelas 4 SD" selected>Kelas 4 SD</option>
+                  <option value="Kelas 5 SD">Kelas 5 SD</option>
+                  <option value="Kelas 6 SD">Kelas 6 SD</option>
+                </select>
+              </div>
+              <div class="form-field">
+                <label for="input-school">Nama Sekolah (Opsional)</label>
+                <input id="input-school" class="form-input" type="text" maxlength="50" placeholder="SDN Nusantara 01" value="SD Nusantara">
+              </div>
+            </div>
+
+            <button id="btn-start-adventure" class="btn-3d btn-primary" type="button">
+              🚀 BUKA PETA 5 PULAU PKn
+            </button>
+
+            <div class="mode-shortcuts">
+              <button id="btn-quick-cerdas" class="btn-3d btn-gold" type="button">
+                ⚡ Cerdas Cermat
+              </button>
+              <button id="btn-quick-match" class="btn-3d btn-blue" type="button">
+                🧩 Pasang Simbol
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. SCREEN: PETA 5 PULAU & MINI-GAME HUB -->
+      <section id="screen-hub" class="hidden">
+        <div class="hub-header">
+          <div>
+            <h2 class="section-heading">Peta Petualangan 5 Pulau Pancasila</h2>
+            <p class="section-sub">Pilih pulau untuk membaca ringkasan materi atau menyelesaikan misi soal cerita PKn.</p>
+          </div>
+          <div style="display:flex; gap:10px; flex-wrap:wrap;">
+            <button id="btn-hub-cerdas" class="btn-3d btn-gold" type="button">
+              ⚡ Cerdas Cermat (<span id="hub-best-cerdas">Rekor: 0</span>)
+            </button>
+            <button id="btn-hub-cert" class="btn-3d btn-green" type="button">
+              🏆 Lihat Sertifikat
+            </button>
+          </div>
+        </div>
+
+        <div id="islands-grid" class="islands-grid"></div>
+
+        <div class="minigames-section">
+          <h3 class="section-heading" style="font-size:1.3rem;">Zona Mini-Game Interaktif Anak SD</h3>
+          <p class="section-sub">Latih ketangkasan dan pemahaman dengan 4 permainan interaktif berbeda!</p>
+
+          <div class="minigames-grid">
+            <button class="minigame-tile" type="button" data-minigame="match">
+              <div class="minigame-emoji" style="background:#fef2f2;">🛡️</div>
+              <div>
+                <div class="minigame-title">Pasangkan Simbol &amp; Sila</div>
+                <div class="minigame-sub">Cocokkan 5 perisai Garuda dengan bunyi silanya</div>
+              </div>
+            </button>
+
+            <button class="minigame-tile" type="button" data-minigame="hak">
+              <div class="minigame-emoji" style="background:#eff6ff;">⚖️</div>
+              <div>
+                <div class="minigame-title">Pilah Hak vs Kewajiban</div>
+                <div class="minigame-sub">Kelompokkan 8 aktivitas harian siswa SD</div>
+              </div>
+            </button>
+
+            <button class="minigame-tile" type="button" data-minigame="sikap">
+              <div class="minigame-emoji" style="background:#f0fdf4;">🕵️</div>
+              <div>
+                <div class="minigame-title">Detektif Sikap Pancasila</div>
+                <div class="minigame-sub">Nilai perilaku terpuji vs perlu diperbaiki</div>
+              </div>
+            </button>
+
+            <button class="minigame-tile" type="button" data-minigame="order">
+              <div class="minigame-emoji" style="background:#fef3c7;">📜</div>
+              <div>
+                <div class="minigame-title">Susun Urutan Teks</div>
+                <div class="minigame-sub">Rangkai 5 Sila Pancasila &amp; Sumpah Pemuda</div>
+              </div>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. SCREEN: RINGKASAN MATERI SEBELUM MISI PULAU -->
+      <section id="screen-summary" class="hidden game-container">
+        <div class="panel-card" style="display:flex; flex-direction:column; gap:18px;">
+          <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px;">
+            <div style="display:flex; align-items:center; gap:12px;">
+              <div id="sum-icon" class="island-icon" style="background:#fef2f2;">🦅</div>
+              <div>
+                <span id="sum-grade" class="badge-pill badge-blue">Kelas 1–6 SD</span>
+                <h2 id="sum-title" class="section-heading" style="margin-top:4px;">Judul Pulau</h2>
+              </div>
+            </div>
+            <button id="btn-sum-back" class="btn-3d btn-light" type="button">⬅️ Kembali</button>
+          </div>
+
+          <p class="section-sub">Baca sebentar 3 kartu pintar di bawah ini sebagai bekal sebelum memulai misi kuis!</p>
+
+          <div id="sum-cards" class="ency-grid"></div>
+
+          <div style="display:flex; justify-content:flex-end; gap:10px; flex-wrap:wrap; padding-top:4px;">
+            <button id="btn-sum-play" class="btn-3d btn-primary" type="button">
+              🚀 MULAI MISI KUIS PULAU INI
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. SCREEN: KUIS PULAU & CERDAS CERMAT -->
+      <section id="screen-quiz" class="hidden game-container">
+        <div class="mission-bar">
+          <div class="mission-meta">
+            <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+              <span id="quiz-tag" class="badge-pill badge-red">PULAU 1</span>
+              <strong id="quiz-title" class="font-game" style="font-size:1.05rem;">Nama Misi</strong>
+            </div>
+            <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+              <span id="quiz-combo-badge" class="badge-pill badge-gold hidden">Combo x2</span>
+              <span id="quiz-hearts" class="font-game hidden" style="font-size:1.05rem;">❤️❤️❤️</span>
+              <span class="font-game" style="font-size:1rem;">
+                Soal <strong id="quiz-idx">1</strong>/<span id="quiz-total">6</span>
+              </span>
+            </div>
+          </div>
+
+          <div class="progress-track">
+            <div id="quiz-progress" class="progress-fill"></div>
+          </div>
+
+          <div id="quiz-timer-row" class="hidden" style="display:flex; align-items:center; gap:10px;">
+            <span class="font-game" style="font-size:0.9rem; min-width:74px;">⏱️ <strong id="quiz-timer-text">15d</strong></span>
+            <div class="progress-track" style="height:10px;">
+              <div id="quiz-timer-bar" class="timer-fill"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="question-box">
+          <div id="q-icon" class="q-visual">⭐</div>
+          <h3 id="q-text" class="q-text">Memuat pertanyaan...</h3>
+          <p id="q-clue" class="q-clue">Petunjuk akan tampil di sini.</p>
+        </div>
+
+        <div id="answers-grid" class="answers-grid"></div>
+
+        <div id="feedback-banner" class="feedback-banner hidden">
+          <div id="feedback-text" style="flex:1; min-width:220px;"></div>
+          <button id="btn-next-question" class="btn-3d btn-primary" type="button" style="padding:10px 18px; font-size:0.98rem;">
+            Lanjut ➡️
+          </button>
+        </div>
+      </section>
+
+      <!-- 5. SCREEN: MINI-GAME INTERAKTIF -->
+      <section id="screen-minigame" class="hidden game-container">
+        <div class="panel-card" style="display:flex; flex-direction:column; gap:16px;">
+          <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px;">
+            <div>
+              <span id="mg-badge" class="badge-pill badge-purple">Mini-Game Interaktif</span>
+              <h2 id="mg-title" class="section-heading" style="margin-top:4px;">Judul Mini-Game</h2>
+              <p id="mg-subtitle" class="section-sub">Petunjuk permainan</p>
+            </div>
+            <button id="btn-mg-back" class="btn-3d btn-light" type="button">⬅️ Peta Pulau</button>
+          </div>
+
+          <div id="mg-stage"></div>
+
+          <div id="mg-feedback" class="feedback-banner hidden">
+            <div id="mg-feedback-text" style="flex:1; min-width:220px;"></div>
+            <button id="btn-mg-next" class="btn-3d btn-primary hidden" type="button" style="padding:10px 18px; font-size:0.96rem;">
+              Lanjut ➡️
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 6. SCREEN: RUANG BACA / ENSIKLOPEDIA MINI -->
+      <section id="screen-encyclopedia" class="hidden">
+        <div class="panel-card">
+          <div class="hub-header">
+            <div>
+              <h2 class="section-heading">📚 Ruang Baca Garuda — Ringkasan PKn SD</h2>
+              <p class="section-sub">Pelajari materi inti Pancasila, Garuda, Hak &amp; Kewajiban, serta Budaya Nusantara kapan saja.</p>
+            </div>
+            <button id="btn-ency-back" class="btn-3d btn-primary" type="button">🗺️ Kembali ke Peta</button>
+          </div>
+
+          <div class="tabs-bar" id="ency-tabs">
+            <button class="tab-btn active" type="button" data-tab="sila">🛡️ 5 Sila &amp; Simbol</button>
+            <button class="tab-btn" type="button" data-tab="garuda">🦅 Rahasia Garuda</button>
+            <button class="tab-btn" type="button" data-tab="hak">⚖️ Hak &amp; Kewajiban</button>
+            <button class="tab-btn" type="button" data-tab="budaya">🌺 Budaya Nusantara</button>
+          </div>
+
+          <div id="ency-content"></div>
+        </div>
+      </section>
+
+      <!-- 7. SCREEN: HASIL MISI & SERTIFIKAT CETAK -->
+      <section id="screen-result" class="hidden">
+        <div class="certificate-frame">
+          <span class="cert-ribbon">Piagam Penghargaan Pelajar Pancasila</span>
+          <div style="font-size:3.2rem; line-height:1;">🏆</div>
+          <h2 id="res-headline" class="section-heading" style="margin-top:6px;">MISI SELESAI DENGAN GEMILANG!</h2>
+          <p id="res-subline" class="section-sub">Diberikan sebagai apresiasi atas semangat belajar PKn &amp; nilai-nilai Pancasila kepada:</p>
+
+          <div id="cert-name" class="cert-name">Sahabat Garuda</div>
+          <div id="cert-school-grade" class="font-game" style="color:#475569; font-size:1rem;">Kelas 4 SD • SD Nusantara</div>
+
+          <div style="margin-top:12px;">
+            <span id="cert-rank" class="badge-pill badge-gold" style="font-size:0.95rem; padding:6px 16px;">
+              Tunas Garuda Berprestasi
+            </span>
+          </div>
+
+          <div class="cert-stats">
+            <div class="cert-stat-box">
+              <div style="font-size:0.8rem; color:#64748b; font-weight:700;">Total Poin Garuda</div>
+              <div id="cert-score" class="cert-stat-val">0</div>
+            </div>
+            <div class="cert-stat-box">
+              <div style="font-size:0.8rem; color:#64748b; font-weight:700;">Bintang Pulau</div>
+              <div id="cert-stars" class="cert-stat-val">0/15</div>
+            </div>
+            <div class="cert-stat-box">
+              <div style="font-size:0.8rem; color:#64748b; font-weight:700;">Akurasi Sesi Ini</div>
+              <div id="cert-accuracy" class="cert-stat-val">100%</div>
+            </div>
+          </div>
+
+          <div class="cert-signatures">
+            <div>
+              <div>Tanggal Terbit:</div>
+              <strong id="cert-date">-</strong>
+            </div>
+            <div style="text-align:right;">
+              <div>Mengetahui,</div>
+              <strong style="display:block; margin-top:26px;">Guru Pembimbing / Wali Kelas</strong>
+            </div>
+          </div>
+
+          <div class="no-print" style="display:flex; justify-content:center; gap:10px; flex-wrap:wrap; margin-top:22px;">
+            <button id="btn-res-replay" class="btn-3d btn-gold" type="button">🔄 Mainkan Lagi</button>
+            <button id="btn-res-hub" class="btn-3d btn-primary" type="button">🗺️ Peta 5 Pulau</button>
+            <button id="btn-res-print" class="btn-3d btn-blue" type="button">🖨️ Cetak / Simpan PDF</button>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="app-footer">
+      Petualangan Garuda Muda — Media Pembelajaran Interaktif PKn SD (Mendukung HP, Tablet, Laptop &amp; Smart TV dengan tombol angka 1–4)
+    </footer>
+  </div>
+
+  <script src="js/audio.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
